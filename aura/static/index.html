@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0d15">
+<title>AURA · Personal assistant</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/mark.svg">
+<script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<div id="auth" hidden>
+  <div class="intro"><div class="brand"><img src="/static/mark.svg" alt="">AURA</div>
+    <canvas id="welcome" width="660" height="660" aria-hidden="true"></canvas>
+    <h1>Pick up where<br>you <em>left off.</em></h1>
+    <p>One conversation across English, हिन्दी and తెలుగు.</p>
+  </div>
+  <form id="account">
+    <div class="brand"><img src="/static/mark.svg" alt="">AURA</div>
+    <p class="eyebrow">PERSONAL WORKSPACE</p>
+    <h2 id="joining">Create your account</h2>
+    <p id="hint">Your chats and memories live on this server.</p>
+    <label>Username<input name="name" autocomplete="username" placeholder="Choose a username" minlength="2" maxlength="32" required></label>
+    <label>Password<input name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" maxlength="128" required></label>
+    <button class="primary">Create account</button>
+    <button id="switch" type="button">Already registered? Sign in</button>
+  </form>
+</div>
+<div id="workspace" hidden>
+  <aside>
+    <div class="brand"><img src="/static/mark.svg" alt="">AURA</div>
+    <button id="newChat"><i data-icon="plus"></i>New chat</button>
+    <nav></nav>
+    <div class="eyebrow">RECENT CHATS</div>
+    <section id="history"></section>
+    <button id="profile"><b id="avatar"></b><span id="user"></span><i data-icon="gear"></i></button>
+  </aside>
+  <button id="scrim" aria-label="Close sidebar"></button>
+  <main>
+    <header>
+      <button id="menu" aria-label="Menu"><i data-icon="menu"></i></button>
+      <b id="pageTitle">Assistant</b>
+      <div class="space"></div>
+      <button id="mode"></button>
+      <select id="language" aria-label="Reply language">
+        <option value="auto">Auto</option><option value="en">English</option>
+        <option value="hi">हिन्दी</option><option value="te">తెలుగు</option>
+      </select>
+      <button id="speaker" title="Toggle spoken replies" aria-label="Toggle spoken replies"></button>
+    </header>
+    <section id="chat">
+      <div id="empty">
+        <button id="orb" aria-label="Start or stop voice input"><canvas id="sphere" width="660" height="660"></canvas></button>
+        <div class="signal" id="status">TAP THE ORB TO SPEAK</div>
+        <h1 id="hello"></h1>
+        <p id="suggestion">What would you like to work on?</p>
+        <div id="quick">
+          <button data-prompt="Plan my next 60 minutes" data-tool="calendar">Plan my time</button>
+          <button data-prompt="What did we discuss?" data-tool="recent">Catch me up</button>
+          <button data-prompt="What do you know about me?" data-tool="memory">My profile</button>
+        </div>
+      </div>
+      <div id="log" role="log" hidden></div>
+      <footer>
+        <div id="context"></div>
+        <form id="composer">
+          <button id="attach" type="button" title="Attach a document" aria-label="Attach a document"><i data-icon="clip"></i></button>
+          <textarea rows="1" id="question" aria-label="Message AURA" placeholder="Ask AURA anything…" maxlength="4000" required></textarea>
+          <button type="button" id="mic" aria-label="Start or stop microphone" title="Voice input"><i data-icon="mic"></i></button>
+          <button id="send" aria-label="Send" title="Send"><i data-icon="up"></i></button>
+        </form>
+        <small id="caption">Review important answers and suggested actions.</small>
+      </footer>
+    </section>
+    <section id="panel" hidden></section>
+  </main>
+</div>
+<input type="file" id="file" accept=".pdf,.txt,.md" hidden>
+<div id="notice" role="status" hidden></div>
+</body></html>

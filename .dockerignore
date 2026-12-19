@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!aura/
+!aura/**
+**/__pycache__
+**/*.pyc
